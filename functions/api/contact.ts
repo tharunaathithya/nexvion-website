@@ -3,7 +3,9 @@ const reply=(status:number,ok:boolean)=>Response.json({ok},{status,headers:{'Cac
 export async function onRequestPost({request,env}:{request:Request,env:Env}){
  if(request.headers.get('Origin')!==new URL(request.url).origin)return reply(403,false)
  if(Number(request.headers.get('Content-Length')||0)>20000)return reply(413,false)
- let f:FormData;try{f=await request.formData()}catch{return reply(400,false)}
+ let f:FormData;try{
+  const raw=await request.arrayBuffer();if(raw.byteLength>20000)return reply(413,false) // measured, not trusted from the header
+  f=await new Response(raw,{headers:{'Content-Type':request.headers.get('Content-Type')||''}}).formData()}catch{return reply(400,false)}
  const get=(k:string)=>String(f.get(k)??'').trim()
  if(get('website'))return reply(200,true) // honeypot: bots fill this hidden field
  const [name,email,type,subject,message]=['name','email','type','subject','message'].map(get)
