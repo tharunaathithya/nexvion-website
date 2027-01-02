@@ -4,7 +4,7 @@ import {renderToString} from 'react-dom/server'
 import {StaticRouter} from 'react-router-dom'
 import App from '../src/App'
 import {projects} from '../src/data'
-const site=(process.env.SITE_URL||'').replace(/\/$/,'')
+const site=(process.env.SITE_URL||'https://nexvion-website.tharunaathithya16.workers.dev').replace(/\/$/,'')
 const pages:[string,string][]=[['/','We build what comes next'],['/about','About us'],['/projects','Projects'],['/research','Research & innovation'],['/products','Products'],['/contact','Contact'],...projects.map(p=>['/projects/'+p.slug,p.name] as [string,string]),['/404','Page not found']]
 const base=readFileSync('dist/index.html','utf8')
 const esc=(s:string)=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')
